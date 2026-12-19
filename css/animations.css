@@ -1,0 +1,58 @@
+/* ==========================================================================
+   VYRON FITNESS — CLEAN MOTION & REVEAL SYSTEM
+   Fast, GPU-Composited, Zero Scroll Jank
+   ========================================================================== */
+
+/* Top Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 2000;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--yellow-gold), var(--yellow));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Subtle Hero Entrance (Pure CSS, Zero Blocking Preloader) */
+.hero-copy {
+  animation: heroEnter 0.75s var(--ease-out) both;
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* GPU-Composited Scroll Reveal Helper (Armed when GSAP initializes) */
+html.gsap-ready .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy {
+    animation: none !important;
+  }
+
+  html.gsap-ready .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

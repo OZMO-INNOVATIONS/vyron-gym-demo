@@ -1,0 +1,360 @@
+/* ==========================================================================
+   VYRON — RESPONSIVE ARCHITECTURE
+   Mobile (320-767) | Tablet (768-1023) | Laptop (1024-1439) | Desktop (1440+)
+   ========================================================================== */
+
+/* ==========================================================================
+   TABLET (768px – 1023px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .hero {
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-pillars {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .hero-frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .about-principles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .programs-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .program-card--wide,
+  .program-card--banner {
+    grid-column: span 2;
+    min-height: 440px;
+  }
+
+  .trainer-spotlight {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+
+  .trainer-spotlight-media {
+    aspect-ratio: auto;
+    min-height: 430px;
+  }
+
+  .timeline-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-step:last-child {
+    grid-column: span 2;
+  }
+
+  .session-display {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .session-photo-wrap {
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+
+  .session-specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .turf-featured-event {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  .turf-gallery-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .journey-visual-stack {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+  }
+
+  .journey-img-main,
+  .journey-img-accent {
+    aspect-ratio: 4 / 5;
+  }
+
+  .vyron-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .g-item--span2 {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   LAPTOP (1024px – 1439px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  /* 3-Column Header: Left Logo / Center Links / Right CTA */
+  .header-grid {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .desktop-nav {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.15rem, 2vw, 2.2rem);
+  }
+
+  .nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    position: relative;
+    padding-block: 0.4rem;
+    transition: color var(--t-fast);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-fast);
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--white);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .header-right .btn-nav {
+    display: inline-flex;
+  }
+
+  .menu-toggle,
+  .mobile-drawer {
+    display: none;
+  }
+
+  /* Refined 2-Column Editorial Hero on Laptop / Desktop */
+  .hero {
+    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(2.5rem, 5vw, 4.75rem);
+  }
+
+  .hero-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 76vh;
+    width: 100%;
+  }
+
+  .section-header-split {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .about-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4.5rem;
+  }
+
+  /* 12-Column Asymmetric Programs Editorial Grid */
+  .programs-editorial-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.25rem;
+  }
+
+  .program-card--wide {
+    grid-column: span 7;
+    min-height: 480px;
+  }
+
+  .program-card--tall {
+    grid-column: span 5;
+    min-height: 480px;
+  }
+
+  .program-card--third {
+    grid-column: span 4;
+    min-height: 420px;
+  }
+
+  .program-card--half {
+    grid-column: span 6;
+    min-height: 430px;
+  }
+
+  .program-card--banner {
+    grid-column: span 12;
+    min-height: 400px;
+  }
+
+  .trainer-spotlight {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .trainer-spotlight-media {
+    min-height: 500px;
+  }
+
+  /* Horizontal 5-Step Guided Timeline */
+  .timeline-progress-line {
+    display: block;
+    position: relative;
+    height: 2px;
+    background-color: var(--border-subtle);
+    margin-bottom: 1.75rem;
+  }
+
+  .timeline-progress-fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--yellow);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  .timeline-steps {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+  }
+
+  .timeline-step {
+    border-left: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--yellow);
+  }
+
+  .timeline-step:last-child {
+    grid-column: auto;
+  }
+
+  .turf-gallery-track {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .feedback-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .journey-editorial {
+    grid-template-columns: 1fr 1fr;
+    gap: 4.5rem;
+  }
+
+  .facilities-interactive {
+    grid-template-columns: 0.72fr 1.28fr;
+    align-items: stretch;
+  }
+
+  .facility-stage {
+    min-height: 480px;
+  }
+
+  .membership-row {
+    grid-template-columns: 0.9fr 1.25fr 0.75fr;
+    gap: 2.5rem;
+  }
+
+  .m-price-action {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* 4-Col Gapless Asymmetric Gallery Mosaic (12 total cells across 8 items) */
+  .vyron-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
+  }
+
+  .g-item {
+    aspect-ratio: 1 / 1;
+  }
+
+  .g-item--span2,
+  .g-item--span2-lg {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+  }
+
+  .g-item--tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+/* ==========================================================================
+   LARGE DESKTOP (1440px+)
+   ========================================================================== */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1480px;
+  }
+
+  .program-card--wide,
+  .program-card--tall {
+    min-height: 520px;
+  }
+}
